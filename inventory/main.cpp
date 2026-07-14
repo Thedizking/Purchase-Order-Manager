@@ -2,6 +2,7 @@
 #include <unordered_map>
 #include <string>
 #include <fstream>
+#include <ctime>
 #define LOG(x) std::cout << x << "\n";
 
 
@@ -47,14 +48,14 @@ void addPO(int PO, std::string date) {
 
 void listPO() {
   for (const auto& [PO, date] : inventory) {
-    std::cout << "PO: " << PO << " Came in on: " << date << "\n";
+    std::cout << "PO: " << PO << " Came in " << date << "\n";
     std::cout << "\n";
   }
 }
 
 void searchPO(int PO) {
   if (inventory.contains(PO)) {
-    std::cout << " Came in on: " << inventory.at(PO) << "\n";
+    std::cout << " Came in " << inventory.at(PO) << "\n";
     std::cout << "\n";
   } else {
     std::cout << "PO: " << PO << " Not in yet!" << "\n";
@@ -102,10 +103,9 @@ void printMenu() {
       std::cout << "\n";
       std::cin >> PO;
       std::cout << "\n";
-      std::cout << "Please enter date" << "\n";
-      std::cout << "\n";
-      std::cin >> date;
-      std::cout << "\n";
+      time_t timestamp;
+      time(&timestamp);
+      date = ctime(&timestamp);
       addPO(PO, date);
       std::cout << "\n";
       printMenu();
